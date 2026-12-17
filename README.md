@@ -2,7 +2,7 @@
 
 A calming, physics-driven 3D puzzle-exploration game built with **Three.js**, **custom GLSL shaders**, and **generative Web Audio** — with zero external audio files or heavy game engines.
 
-**[Play Live Demo](https://YOUR-USERNAME.github.io/code-sanctuary-2/)** *(Best experienced on desktop with keyboard)*
+**[Play Live Demo](https://code-sanctuary-ii-the-resonant-isle.vercel.app)** *(Best experienced on desktop with keyboard)*
 
 ![Code Sanctuary II Gameplay Preview](assets/preview.gif)
 <!-- Tip: Record a 5–10s GIF of Level 4 (wind currents + falling petals) and save it as assets/preview.gif -->
