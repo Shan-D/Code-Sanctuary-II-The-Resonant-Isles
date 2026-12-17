@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code Sanctuary II · The Resonant Isles</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="hud">
+    <b><span class="a">Code</span> <span class="b">Sanctuary</span> <span class="c">II</span></b>
+    <div id="level-badge">LEVEL 1 · THE AWAKENING GLADE</div>
+    <ul id="objectives"></ul>
+  </div>
+
+  <div id="top-right">
+    <button id="reset-lvl-btn" title="Reset current level (R)">↺ Reset Level</button>
+    <button id="mute-btn" title="Toggle music (M)">♪ Sound: ON</button>
+  </div>
+
+  <div id="story"></div>
+  <div id="hint">WASD / Arrows move · Space jump · Bump to push stones · Drag to orbit · R reset · M mute</div>
+
+  <!-- Start Screen -->
+  <div id="start-overlay" class="overlay">
+    <h1><span class="a">Code</span> <span class="b">Sanctuary</span></h1>
+    <p class="subtitle">THE RESONANT ISLES</p>
+    <p class="desc">
+      Three floating islands have fallen into quiet wireframe. Roll runestones, weigh down ancient plates, leap across drifting pillars, and ring the harmonic chimes to awaken the living tree.
+    </p>
+    <button id="play-btn" class="primary-btn">ENTER SANCTUARY</button>
+  </div>
+
+  <!-- Level Clear / Victory Overlay -->
+  <div id="next-overlay" class="overlay hidden">
+    <h2 id="next-title">ISLE RESTORED</h2>
+    <p id="next-desc" class="desc"></p>
+    <button id="next-btn" class="primary-btn">NEXT ISLAND</button>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

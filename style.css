@@ -1,0 +1,194 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #04050a;
+  overflow: hidden;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  user-select: none;
+  color: #eef2ff;
+}
+
+canvas { display: block; }
+
+#hud {
+  position: fixed;
+  left: 22px;
+  top: 18px;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+#hud b {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  display: block;
+}
+#hud b .a { color: #7dff9e; }
+#hud b .b { color: #ff9ec4; }
+#hud b .c { color: #5ef2ff; font-weight: 400; font-size: 16px; }
+
+#level-badge {
+  margin-top: 4px;
+  font: 11px ui-monospace, Consolas, monospace;
+  letter-spacing: 1px;
+  color: #9db0d9;
+}
+
+#objectives {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#objectives li {
+  font: 12px ui-monospace, Consolas, monospace;
+  color: #cdd5f0;
+  background: rgba(8, 12, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  backdrop-filter: blur(6px);
+  transition: all 0.35s ease;
+}
+
+#objectives li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d4666;
+  border: 1px solid #6b769e;
+  transition: all 0.35s ease;
+}
+
+#objectives li.done {
+  color: #8bff9e;
+  border-color: rgba(139, 255, 158, 0.4);
+  background: rgba(20, 45, 32, 0.55);
+}
+
+#objectives li.done::before {
+  background: #8bff9e;
+  border-color: #fff;
+  box-shadow: 0 0 8px #8bff9e;
+}
+
+#top-right {
+  position: fixed;
+  right: 20px;
+  top: 18px;
+  display: flex;
+  gap: 8px;
+}
+
+#top-right button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cdd5f0;
+  font: 12px ui-monospace, Consolas, monospace;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#top-right button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+#story {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 580px;
+  width: 90%;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#story.show { opacity: 1; }
+#story small {
+  display: block;
+  margin-top: 4px;
+  color: #9db0d9;
+  font: 11px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.7px;
+}
+
+#hint {
+  position: fixed;
+  bottom: 16px;
+  width: 100%;
+  text-align: center;
+  color: #626b88;
+  font: 11.5px ui-monospace, Consolas, monospace;
+  pointer-events: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(16, 20, 38, 0.76), rgba(4, 5, 10, 0.94));
+  text-align: center;
+  z-index: 10;
+  transition: opacity 0.65s ease;
+  backdrop-filter: blur(4px);
+}
+.overlay.hidden { opacity: 0; pointer-events: none; }
+
+.overlay h1 { font-size: 42px; margin: 0; letter-spacing: -0.6px; }
+.overlay h1 .a { color: #7dff9e; }
+.overlay h1 .b { color: #ff9ec4; }
+.overlay h2 { font-size: 30px; margin: 0 0 12px; color: #ff9ec4; letter-spacing: 0.5px; }
+
+.subtitle {
+  font: 12px ui-monospace, Consolas, monospace;
+  letter-spacing: 3px;
+  color: #5ef2ff;
+  margin: 6px 0 20px;
+}
+
+.desc {
+  max-width: 440px;
+  color: #aeb8d8;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 28px;
+}
+
+.primary-btn {
+  padding: 13px 34px;
+  border: 1px solid #ff9ec4;
+  background: rgba(255, 158, 196, 0.14);
+  color: #fff;
+  font: 13px ui-monospace, Consolas, monospace;
+  letter-spacing: 1.8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.primary-btn:hover {
+  background: rgba(255, 158, 196, 0.34);
+  box-shadow: 0 0 26px rgba(255, 158, 196, 0.45);
+  transform: translateY(-1px);
+}
